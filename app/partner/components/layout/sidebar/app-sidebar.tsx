@@ -26,11 +26,13 @@ import {
 import { NavMain } from "./nav-main";
 import Logo from "../logo";
 import { NavUser } from "./nav-user";
+import { useAuth } from "@/hooks/use-session";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
   const { setOpen, setOpenMobile, isMobile } = useSidebar();
   const isTablet = useIsTablet();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (isMobile) setOpenMobile(false);
@@ -48,9 +50,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton className="hover:text-foreground h-10 group-data-[collapsible=icon]:px-0!">
-                  <Logo logoUrl="/logo.png" />
+                  <Logo logoUrl={user?.company?.logo || "/logo.png"} />
                   <span className="text-foreground font-semibold">
-                    ZenvixPay
+                    {user?.company?.name || "ZenvixPay"}
                   </span>
                   <ChevronsUpDown className="ml-auto group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
